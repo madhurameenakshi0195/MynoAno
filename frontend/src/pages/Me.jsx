@@ -21,9 +21,9 @@ export default function Me() {
   return (
     <>
       <div className="hero" style={{ background: G[m.photoStyle % G.length] }}>
-        <div className="top"><span className="pill">My MYNO</span><button className="pill o" onClick={() => goMode(nav, '/ano', sound)}>Go ANO</button></div>
+        <div className="top"><button className="pill o" onClick={() => goMode(nav, '/ano', sound)}>Go ANO</button></div>
         <div className="ini">{m.displayName[0].toUpperCase()}</div>
-        <span className="badge">{m.selfieVerified ? 'Selfie verified' : 'Verified'}</span>
+        {/*<span className="badge">{m.selfieVerified ? 'Selfie verified' : 'Verified'}</span>*/}
         {m.campusVerified && <span className="badge" style={{ marginTop: 6 }}>Campus verified</span>}
         <h1 style={{ marginTop: 8 }}>{m.displayName}</h1>
         <div style={{ color: '#ddd', marginTop: 6 }}>{m.bio}</div>
