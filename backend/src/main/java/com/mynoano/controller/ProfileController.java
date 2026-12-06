@@ -31,9 +31,9 @@ public class ProfileController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void intent(@AuthenticationPrincipal Long me, @RequestBody IntentRequest r) { profiles.intent(me, r.intent()); }
 
-    @PostMapping("/me/selfie-verify")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void selfie(@AuthenticationPrincipal Long me) { profiles.selfieVerified(me); }
+//    @PostMapping("/me/selfie-verify")
+//    @ResponseStatus(HttpStatus.NO_CONTENT)
+//    public void selfie(@AuthenticationPrincipal Long me) { profiles.selfieVerified(me); }
 
     @PutMapping("/me/discovery")
     @ResponseStatus(HttpStatus.NO_CONTENT)

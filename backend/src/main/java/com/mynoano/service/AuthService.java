@@ -31,11 +31,11 @@ public class AuthService {
     @Transactional
     public void register(RegisterRequest r) {
         String email = r.email().trim().toLowerCase(Locale.ROOT);
-        String phone = r.phone().replaceAll("[^0-9+]", "");
-        if (users.existsByEmail(email) || users.existsByPhone(phone))
-            throw ApiException.conflict("An account already exists with this email or phone");
+//
+//        if (users.existsByEmail(email) || users.existsByPhone(phone))
+//            throw ApiException.conflict("An account already exists with this email or phone");
         String campus = email.matches(".+@.+\\.(edu|ac\\.in)$") ? email.substring(email.indexOf('@') + 1) : null;
-        User u = users.save(User.builder().email(email).phone(phone).passwordHash(encoder.encode(r.password())).campus(campus).build());
+        User u = users.save(User.builder().email(email).passwordHash(encoder.encode(r.password())).campus(campus).build());
         issueOtp(u);
     }
 
@@ -50,7 +50,7 @@ public class AuthService {
         String code = fixedCode == null || fixedCode.isBlank() ? String.format("%06d", new java.security.SecureRandom().nextInt(1_000_000)) : fixedCode;
         otps.deleteByUserId(u.getId());
         otps.save(OtpCode.builder().userId(u.getId()).codeHash(encoder.encode(code)).expiresAt(Instant.now().plus(10, ChronoUnit.MINUTES)).build());
-        sender.send(u.getEmail(), u.getPhone(), code);
+        sender.send(u.getEmail(), code);
     }
 
     @Transactional(noRollbackFor = ApiException.class)
@@ -74,7 +74,7 @@ public class AuthService {
         User u = users.findByEmail(r.email().trim().toLowerCase(Locale.ROOT))
                 .filter(x -> encoder.matches(r.password(), x.getPasswordHash()))
                 .orElseThrow(() -> ApiException.unauthorized("Invalid email or password"));
-        if (!u.isVerified()) throw ApiException.forbidden("Verify your email and phone first");
+        if (!u.isVerified()) throw ApiException.forbidden("Verify your email first");
         return new AuthResponse(jwt.create(u.getId()), u.getId(), profiles.existsById(u.getId()));
     }
 }

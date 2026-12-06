@@ -51,12 +51,12 @@ public class ProfileService {
     }
 
     /** Stub: plug a liveness / face-match provider in here before setting the flag. */
-    @Transactional
-    public void selfieVerified(Long uid) {
-        User u = users.findById(uid).orElseThrow(() -> ApiException.notFound("User not found"));
-        u.setSelfieVerified(true);
-        users.save(u);
-    }
+//    @Transactional
+//    public void selfieVerified(Long uid) {
+//        User u = users.findById(uid).orElseThrow(() -> ApiException.notFound("User not found"));
+//        u.setSelfieVerified(true);
+//        users.save(u);
+//    }
 
     /** Public view. Nameless tea is never linked to a profile. */
     public PersonProfile view(Long viewer, Long target) {

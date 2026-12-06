@@ -11,7 +11,7 @@ public final class Dtos {
     private Dtos() {}
 
     // auth
-    public record RegisterRequest(@Email @NotBlank String email, @NotBlank @Pattern(regexp = "\\+?[0-9 \\-]{10,18}") String phone, @NotBlank @Size(min = 8, max = 72) String password) {}
+    public record RegisterRequest(@Email @NotBlank String email,@NotBlank @Size(min = 8, max = 72) String password) {}
     public record VerifyRequest(@NotBlank String email, @NotBlank String code) {}
     public record LoginRequest(@NotBlank String email, @NotBlank String password) {}
     public record EmailRequest(@NotBlank String email) {}

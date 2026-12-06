@@ -25,7 +25,7 @@ export default function Safety() {
   }, [share]);
 
   const run = (fn, msg) => async () => { try { await fn(); if (msg) toast(msg); } catch (e) { toast(e.message); } };
-  const verify = run(async () => { await api('/me/selfie-verify', { method: 'POST' }); await refresh(); }, 'Selfie verified. Level 2 badge added');
+  // const verify = run(async () => { await api('/me/selfie-verify', { method: 'POST' }); await refresh(); }, 'Selfie verified. Level 2 badge added');
   const start = () => {
     const go = (lat, lng) => run(async () => { await api('/safety/share', { method: 'POST', body: { trustedId: +(trusted || friends?.[0]?.card.userId), minutes: +minutes, lat, lng } }); reloadShare(); }, 'Sharing your live spot')();
     if (!navigator.geolocation) return go(null, null);
@@ -37,13 +37,13 @@ export default function Safety() {
       <button className="pill" onClick={() => nav('/me')}>Back</button>
       <h1 style={{ marginTop: 12 }}>Safety</h1>
 
-      <div className="card row sp">
-        <div>
-          <h3>{me.card.selfieVerified ? 'Level 2: selfie verified' : 'Level 1: email and phone'}</h3>
-          <div className="mu">{me.card.selfieVerified ? 'Your badge shows a selfie check' : 'Add a selfie check for a stronger badge'}</div>
-        </div>
-        {!me.card.selfieVerified && <button className="btn sm" onClick={verify}>Verify</button>}
-      </div>
+      {/*<div className="card row sp">*/}
+      {/*  <div>*/}
+      {/*    <h3>{me.card.selfieVerified ? 'Level 2: selfie verified' : 'Level 1: email and phone'}</h3>*/}
+      {/*    <div className="mu">{me.card.selfieVerified ? 'Your badge shows a selfie check' : 'Add a selfie check for a stronger badge'}</div>*/}
+      {/*  </div>*/}
+      {/*  {!me.card.selfieVerified && <button className="btn sm" onClick={verify}>Verify</button>}*/}
+      {/*</div>*/}
 
       <div className="card">
         <h3>Meet safely</h3>

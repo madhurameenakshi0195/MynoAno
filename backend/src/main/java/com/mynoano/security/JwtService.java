@@ -13,8 +13,18 @@ public class JwtService {
     private final SecretKey key;
     private final long ttl;
 
-    public JwtService(@Value("${jwt.secret}") String secret, @Value("${jwt.expiration-ms}") long ttl) {
-        this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+    public JwtService(@Value("${jwt.secret}") String secret,
+                      @Value("${jwt.expiration-ms}") long ttl) {
+        byte[] bytes;
+        try {
+            bytes = Decoders.BASE64.decode(secret);
+        } catch (RuntimeException e) {
+            throw new IllegalStateException("JWT_SECRET must be a base64 string", e);
+        }
+        if (bytes.length < 32) {
+            throw new IllegalStateException("JWT_SECRET must decode to at least 32 bytes");
+        }
+        this.key = Keys.hmacShaKeyFor(bytes);
         this.ttl = ttl;
     }
 

@@ -3,6 +3,7 @@ package com.mynoano.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @Service
 @Primary
+@Profile("!dev")
 public class BrevoOtpSender implements OtpSender {
 
     @Value("${brevo.api-key}")
@@ -24,7 +26,7 @@ public class BrevoOtpSender implements OtpSender {
     private final RestTemplate restTemplate = new RestTemplate();
 
     @Override
-    public void send(String email, String phone, String code) {
+    public void send(String email, String code) {
 
         String url = "https://api.brevo.com/v3/smtp/email";
 
