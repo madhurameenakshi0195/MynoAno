@@ -20,4 +20,7 @@ public class OtpCode {
 
     @Builder.Default
     private int attempts = 0;
+
+    @Builder.Default
+    private Instant createdAt = Instant.now();
 }

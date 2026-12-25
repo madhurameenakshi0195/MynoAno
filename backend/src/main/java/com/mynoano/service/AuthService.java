@@ -41,8 +41,27 @@ public class AuthService {
 
     @Transactional
     public void resend(String email) {
-        User u = users.findByEmail(email.trim().toLowerCase(Locale.ROOT)).orElseThrow(() -> ApiException.notFound("No account found"));
-        if (u.isVerified()) throw ApiException.bad("Already verified");
+        User u = users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
+                .orElseThrow(() -> ApiException.notFound("No account found"));
+
+        if (u.isVerified()) {
+            throw ApiException.bad("Already verified");
+        }
+
+        Optional<OtpCode> existing =
+                otps.findTopByUserIdOrderByIdDesc(u.getId());
+
+        if (existing.isPresent()) {
+            Instant createdAt = existing.get().getCreatedAt();
+
+            if (createdAt != null &&
+                    createdAt.isAfter(Instant.now().minus(60, ChronoUnit.SECONDS))) {
+                throw ApiException.bad(
+                        "Please wait 60 seconds before requesting another code"
+                );
+            }
+        }
+
         issueOtp(u);
     }
 
