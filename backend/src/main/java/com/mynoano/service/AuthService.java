@@ -31,9 +31,9 @@ public class AuthService {
     @Transactional
     public void register(RegisterRequest r) {
         String email = r.email().trim().toLowerCase(Locale.ROOT);
-//
-//        if (users.existsByEmail(email) || users.existsByPhone(phone))
-//            throw ApiException.conflict("An account already exists with this email or phone");
+
+        if (users.existsByEmail(email))
+            throw ApiException.conflict("An account already exists with this email");
         String campus = email.matches(".+@.+\\.(edu|ac\\.in)$") ? email.substring(email.indexOf('@') + 1) : null;
         User u = users.save(User.builder().email(email).passwordHash(encoder.encode(r.password())).campus(campus).build());
         issueOtp(u);
