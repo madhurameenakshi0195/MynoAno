@@ -26,7 +26,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<Map<String, String>> integrity(DataIntegrityViolationException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "That already exists"));
+        log.error("Database integrity violation during request", e);
+
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("error", "A database constraint was violated"));
     }
 
     @ExceptionHandler(Exception.class)
