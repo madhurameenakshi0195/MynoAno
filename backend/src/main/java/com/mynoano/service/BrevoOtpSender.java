@@ -1,5 +1,6 @@
 package com.mynoano.service;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
@@ -15,9 +16,11 @@ import java.util.Map;
 @Service
 @Primary
 @Profile("!dev")
+@RequiredArgsConstructor
 public class BrevoOtpSender implements OtpSender {
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
+
 
     @Value("${brevo.api-key}")
     private String apiKey;
@@ -25,7 +28,7 @@ public class BrevoOtpSender implements OtpSender {
     @Value("${brevo.from-email}")
     private String fromEmail;
 
-    
+
     @Override
     public void send(String email, String code) {
 
