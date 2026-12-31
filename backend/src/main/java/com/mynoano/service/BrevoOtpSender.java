@@ -17,7 +17,7 @@ import java.util.Map;
 @Profile("!dev")
 public class BrevoOtpSender implements OtpSender {
 
-    private final RestTemplate restTemplate;
+    private final RestTemplate restTemplate = new RestTemplate();
 
     @Value("${brevo.api-key}")
     private String apiKey;
@@ -25,9 +25,7 @@ public class BrevoOtpSender implements OtpSender {
     @Value("${brevo.from-email}")
     private String fromEmail;
 
-    public BrevoOtpSender(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
-    }
+    
     @Override
     public void send(String email, String code) {
 
