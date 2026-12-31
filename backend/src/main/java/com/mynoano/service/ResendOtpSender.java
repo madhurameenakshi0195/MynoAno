@@ -4,23 +4,24 @@ package com.mynoano.service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
-import org.springframework.http.*;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Map;
 import java.util.List;
-
+import java.util.Map;
 
 @Service
 @Primary
 @Profile("!dev")
-public class BrevoOtpSender implements OtpSender {
+public class ResendOtpSender implements OtpSender {
 
-    @Value("${brevo.api-key}")
+    @Value("${resend.api-key}")
     private String apiKey;
 
-    @Value("${brevo.sender-email}")
+    @Value("${resend.sender-email}")
     private String senderEmail;
 
     private final RestTemplate restTemplate = new RestTemplate();
@@ -28,25 +29,22 @@ public class BrevoOtpSender implements OtpSender {
     @Override
     public void send(String email, String code) {
 
-        String url = "https://api.brevo.com/v3/smtp/email";
+        String url = "https://api.resend.com/emails";
 
         HttpHeaders headers = new HttpHeaders();
-        headers.set("api-key", apiKey);
+        headers.setBearerAuth(apiKey);
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        Map<String, Object> body = Map.of(
-                "sender", Map.of(
-                        "name", "MynoAno",
-                        "email", senderEmail
-                ),
-                "to", List.of(
-                        Map.of("email", email)
-                ),
-                "subject", "Your MynoAno verification code",
-                "textContent",
+        String message =
                 "Your MynoAno verification code is: " + code
                         + "\n\nThis code is valid for a limited time. "
-                        + "Do not share it with anyone. Enjoy your visit in here hahahhahah....."
+                        + "Do not share it with anyone.";
+
+        Map<String, Object> body = Map.of(
+                "from", senderEmail,
+                "to", List.of(email),
+                "subject", "Your MynoAno verification code",
+                "text", message
         );
 
         HttpEntity<Map<String, Object>> request =
