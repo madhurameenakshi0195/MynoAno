@@ -8,8 +8,9 @@ import org.springframework.context.annotation.Profile;
 @Component
 @Profile("dev")
 public class ConsoleOtpSender implements OtpSender {
+
     @Override
     public void send(String email, String code) {
-        log.info("DEV OTP for {} / {}: {}", email,code);
+        log.info("DEV OTP for {}: {}", email, code);
     }
 }

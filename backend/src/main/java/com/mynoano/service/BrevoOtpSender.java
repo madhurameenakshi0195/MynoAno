@@ -1,4 +1,3 @@
-
 package com.mynoano.service;
 
 import lombok.extern.slf4j.Slf4j;
@@ -29,9 +28,8 @@ public class BrevoOtpSender implements OtpSender {
     public BrevoOtpSender(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
     }
-
     @Override
-    public void sendOtp(String email, String otp) {
+    public void send(String email, String code) {
 
         String url = "https://api.brevo.com/v3/smtp/email";
 
@@ -54,7 +52,7 @@ public class BrevoOtpSender implements OtpSender {
                 "to", List.of(recipient),
                 "subject", "Your MynoAno verification code",
                 "textContent",
-                "Your MynoAno OTP is " + otp
+                "Your MynoAno OTP is " + code
                         + ". It expires in 10 minutes. Do not share it with anyone."
         );
 
@@ -63,11 +61,6 @@ public class BrevoOtpSender implements OtpSender {
 
         restTemplate.postForEntity(url, request, String.class);
 
-        log.info("OTP email accepted by Brevo for recipient");
-    }
-
-    @Override
-    public void send(String email, String code) {
-
+        log.info("OTP email accepted by Brevo");
     }
 }
